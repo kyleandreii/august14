@@ -1,0 +1,243 @@
+/* PCC IOT MASTER STYLESHEET 
+   Consolidated Dashboard, Alerts, Settings & Global Styles
+*/
+
+:root {
+    --maroon: #800000;
+    --maroon-light: #a00000;
+    --maroon-dark: #600000;
+    --bg-main: #f9fafb;
+    --sidebar-width: 260px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* 8px-based spacing scale */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    
+    /* Status Colors */
+    --status-normal: #22c55e;
+    --status-warning: #eab308;
+    --status-info: #3b82f6;
+    --status-high: #ef4444;
+}
+
+/* --- BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: #1f2937;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- SIDEBAR NAVIGATION --- */
+.sidebar {
+    position: fixed;
+    left: 0; top: 0; height: 100vh;
+    width: var(--sidebar-width);
+    background-color: var(--maroon);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    z-index: 40;
+    transition: var(--transition);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 900;
+    font-size: 1.25rem;
+    margin-bottom: 32px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover { 
+    background-color: rgba(255, 255, 255, 0.1); 
+    color: white; 
+    transform: translateX(4px);
+}
+
+.nav-item.active { 
+    background-color: rgba(255, 255, 255, 0.2); 
+    color: white; 
+    font-weight: bold; 
+    border-left-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    padding: 40px;
+    transition: var(--transition);
+}
+
+/* --- CARDS & STATS (MATCHING IMAGE DESIGN) --- */
+.card {
+    background: white;
+    border-radius: 24px;
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.stats-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 24px;
+    background-color: var(--maroon);
+    color: white;
+    box-shadow: 0 10px 15px -3px rgba(128, 0, 0, 0.2);
+    transition: var(--transition);
+}
+
+.stats-card .stats-icon-bg {
+    flex-shrink: 0;
+}
+
+.stats-card > div {
+    flex: 1;
+}
+
+.stats-card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+/* Icon backgrounds with soft tinted circles */
+.stats-icon-bg {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stats-icon-bg.green { background-color: #dcfce7; color: #16a34a; }
+.stats-icon-bg.yellow { background-color: #fef9c3; color: #ca8a04; }
+.stats-icon-bg.blue { background-color: #dbeafe; color: #2563eb; }
+.stats-icon-bg.maroon { background-color: rgba(255,255,255,0.2); color: white; }
+
+/* Specific Card variants from your design image */
+.card-maroon { 
+    background-color: var(--maroon) !important; 
+    color: white !important; 
+    border: none;
+}
+
+.card-green { 
+    background-color: #f0fdf4; 
+    border-left: 5px solid var(--status-normal); 
+}
+
+.card-yellow { 
+    background-color: #fffbeb; 
+    border-left: 5px solid var(--status-warning); 
+}
+
+.card-blue { 
+    background-color: #eff6ff; 
+    border-left: 5px solid var(--status-info); 
+}
+
+/* Settings Lab List Selection */
+.active-lab-card { 
+    background-color: var(--maroon) !important; 
+    color: white !important; 
+    border-color: var(--maroon) !important; 
+    transform: translateX(8px); 
+    box-shadow: 0 10px 15px -3px rgba(128, 0, 0, 0.2);
+}
+
+/* --- FORMS & INPUTS --- */
+.info-input { 
+    width: 100%; 
+    background-color: #f9fafb; 
+    border: 1px solid #e5e7eb; 
+    border-radius: 0.75rem; 
+    padding: 1rem; 
+    outline: none; 
+    transition: 0.2s; 
+    font-weight: 600; 
+    color: #1f2937; 
+}
+
+.info-input:focus { 
+    border-color: var(--maroon); 
+    background-color: white; 
+    box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.1); 
+}
+
+.input-threshold {
+    background-color: #f9fafb;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #1f2937;
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* --- MODAL SYSTEM --- */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white; width: 90%; max-width: 420px;
+    border-radius: 40px; padding: 32px;
+    position: relative; border-top: 6px solid var(--maroon);
+}
+
+/* --- ANIMATIONS & UTILS --- */
+.animate-flicker { animation: flicker 2s infinite; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 10px; }
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.active { transform: translateX(0); }
+    .main-wrapper { margin-left: 0; padding: 20px; }
+}
